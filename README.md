@@ -4,6 +4,13 @@ A mesma busca de livros exposta de três formas, para comparar o método `QUERY`
 
 Java 25, Spring Boot 4.2 (Spring Framework 7.1), MySQL, Flyway, Dozer, springdoc e Testcontainers.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [api/](api) | código Java e build com Maven |
+| [Collections/](Collections) | collection do Postman e exemplos em `.http` |
+
 ## Endpoints
 
 | Método | Path | Onde vão os filtros | Safe e idempotente |
@@ -19,6 +26,7 @@ Filtros: `author`, `title`, `minPrice` e `maxPrice`. Todos são opcionais.
 
 ```bash
 docker run -d --name http-query-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=admin123 -e MYSQL_DATABASE=http_query_with_spring_boot_and_java_erudio mysql:9.1.0
+cd api
 ./mvnw spring-boot:run
 ```
 
@@ -28,11 +36,12 @@ Se a porta 3306 já estiver em uso, publique em outra (`-p 3307:3306`) e defina 
 curl -X QUERY -H "Content-Type: application/json" -d '{"author":"martin","minPrice":80,"maxPrice":100}' http://localhost:8080/api/book/v1
 ```
 
-Mais exemplos em [requests.http](requests.http). No Postman, importe [http-query.postman_collection.json](http-query.postman_collection.json). A variável `baseUrl` aponta para `http://localhost:8080`.
+Mais exemplos em [requests.http](Collections/requests.http). No Postman, importe [http-query.postman_collection.json](Collections/http-query.postman_collection.json). A variável `baseUrl` aponta para `http://localhost:8080`.
 
 ## Testar
 
 ```bash
+cd api
 ./mvnw clean package
 ```
 
