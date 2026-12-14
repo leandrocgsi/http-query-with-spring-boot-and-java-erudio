@@ -1,0 +1,35 @@
+@host = http://localhost:8080
+
+### GET: filtros na URL
+GET {{host}}/api/book/v1?author=martin&minPrice=80&maxPrice=100
+
+### POST: filtros no body
+POST {{host}}/api/book/v1/search
+Content-Type: application/json
+
+{
+  "author": "martin",
+  "minPrice": 80,
+  "maxPrice": 100
+}
+
+### QUERY: filtros no body, safe e idempotente
+QUERY {{host}}/api/book/v1
+Content-Type: application/json
+
+{
+  "author": "martin",
+  "minPrice": 80,
+  "maxPrice": 100
+}
+
+### OPTIONS: o header Accept-Query anuncia o que o QUERY aceita
+OPTIONS {{host}}/api/book/v1
+
+### QUERY com preço negativo: 400
+QUERY {{host}}/api/book/v1
+Content-Type: application/json
+
+{
+  "minPrice": -1
+}
